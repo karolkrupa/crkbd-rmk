@@ -1,0 +1,164 @@
+# Corne v3 (crkbd, 6 kolumn) na nice!nano v2 / nRF52840.
+# Lewa połówka = central (USB i Bluetooth do komputera), prawa = peripheral.
+# Piny jak w shieldzie `corne` z ZMK, keymapa przeniesiona z mojej konfiguracji ZMK.
+
+[keyboard]
+name = "corne-rmk"
+product_name = "corne-rmk"
+vendor_id = 0x4c4b
+product_id = 0x4643
+manufacturer = "RMK"
+chip = "nrf52840"
+
+# nice!nano v2 ma filtry LC dla obu przetwornic (w ZMK: CONFIG_BOARD_ENABLE_DCDC_HV=y).
+# Na klonie bez tych elementów ustaw oba na false.
+[chip.nrf52840]
+dcdc_reg0 = true
+dcdc_reg1 = true
+dcdc_reg0_voltage = "3V3"
+
+[layout]
+rows = 4
+cols = 12
+map = """
+(0,0) (0,1) (0,2) (0,3) (0,4) (0,5)    (0,6) (0,7) (0,8) (0,9) (0,10) (0,11)
+(1,0) (1,1) (1,2) (1,3) (1,4) (1,5)    (1,6) (1,7) (1,8) (1,9) (1,10) (1,11)
+(2,0) (2,1) (2,2) (2,3) (2,4) (2,5)    (2,6) (2,7) (2,8) (2,9) (2,10) (2,11)
+                  (3,3) (3,4) (3,5)    (3,6) (3,7) (3,8)
+"""
+
+[keymap]
+layers = 4
+
+# | ESC  |  Q  |  W  |  E  |  R  |  T  |   |  Y  |  U  |  I  |  O  |  P  |  '   |
+# |ALT/TB|  A  |SFT/S|ALT/D|  F  |  G  |   |  H  |  J  |ALT/K|SFT/L|  ;  | RALT |
+# | CTRL |  Z  |  X  |  C  |  V  |  B  |   |  N  |  M  |  ,  |  .  |  /  |CTL/EN|
+#                  | GUI |SFT/SPC| SYM |   |NAV/BSPC| RSFT | RGUI |
+[[keymap.layer]]
+name = "base"
+keys = """
+Escape          Q  W              E            R  T    Y  U  I            O              P          Quote
+MT(Tab, LAlt)   A  MT(S, LShift)  MT(D, LAlt)  F  G    H  J  MT(K, RAlt)  MT(L, RShift)  Semicolon  RAlt
+LCtrl           Z  X              C            V  B    N  M  Comma        Dot            Slash      MT(Enter, RCtrl)
+                   LGui  MT(Space, LShift)  MO(sym)    LT(nav, Backspace)  RShift  RGui
+"""
+
+# |      |  1  |  2  |  3  |  4  |  5  |   |  6  |  7  |  8  |  9  |  0  |      |
+# |      |  ~  |  {  |  [  |  (  |  =  |   |  -  |  )  |  ]  |  }  |     |      |
+# |      |  `  |     |  <  |  >  |     |   |     |  \  |     |     |     |      |
+#                    |     |     |     |   |ADJ/BSPC|   |     |
+[[keymap.layer]]
+name = "sym"
+keys = """
+_  Kc1                      Kc2                   Kc3             Kc4           Kc5      Kc6    Kc7           Kc8           Kc9                    Kc0  _
+_  SHIFTED(NonusBackslash)  SHIFTED(LeftBracket)  LeftBracket     SHIFTED(Kc9)  Equal    Minus  SHIFTED(Kc0)  RightBracket  SHIFTED(RightBracket)  No   _
+_  NonusBackslash           No                    SHIFTED(Comma)  SHIFTED(Dot)  No       No     Backslash     _             _                      _    _
+                                                  _  _  _    LT(adjust, Backspace)  _  _
+"""
+
+# |      | F1  | F2  | F3  | F4  | F5  |   | F6  | F7  | F8  | F9  | F10 |      |
+# |      |     |     |     |     |     |   | LFT | DWN |  UP | RGT |     |      |
+# |      |     |     |     |     |     |   |PLAY |PREV |NEXT |VOL- |VOL+ |      |
+#                    |     |     | ADJ |   |     |     |     |
+[[keymap.layer]]
+name = "nav"
+keys = """
+_  F1  F2  F3  F4  F5    F6              F7              F8              F9            F10         _
+_  No  No  No  No  No    Left            Down            Up              Right         No          _
+_  No  No  No  No  No    MediaPlayPause  MediaPrevTrack  MediaNextTrack  AudioVolDown  AudioVolUp  _
+           _  _  MO(adjust)    _  _  _
+"""
+
+# | CAPS | BT0 | BT1 | BT2 | OUT | PEER|   |     |LOCK | SHOT|     |     |      |
+# BT0-BT2: krótko = przełącz profil, przytrzymane 5 s = zapomnij parowanie i paruj od nowa
+# OUT: preferuj USB / Bluetooth; PEER: przytrzymane 5 s = zapomnij drugą połówkę
+# LOCK = Cmd+Ctrl+Q, SHOT = Cmd+Ctrl+Shift+4
+# User8 (pozycja G) = uśpij teraz (src/deep_sleep.rs): lewa od razu, prawa około 2 min później
+[[keymap.layer]]
+name = "adjust"
+keys = """
+CapsLock  User0  User1  User2  User6  User7    No  WM(Q, LGui | LCtrl)  WM(Kc4, LGui | LCtrl | LShift)  No  No  No
+No        No     No     No     No     User8    No  No                   No                              No  No  No
+No        No     No     No     No     No       No  No                   No                              No  No  No
+                        _  _  _    _  _  _
+"""
+
+# Tap-hold: hold po 150 ms albo gdy w trakcie wciśniesz i puścisz inny klawisz.
+# Nie `normal_mode`: wysyła następny klawisz przed nierozstrzygniętym tap-hold (szybkie K, A daje "ak").
+[behavior.morse]
+permissive_hold = true
+hold_timeout = "150ms"
+quick_tap_timeout = "150ms"
+
+# H + J = Enter, tylko na warstwie bazowej
+[behavior.combo]
+timeout = "50ms"
+combos = [{ actions = ["H", "J"], output = "Enter", layer = 0 }]
+
+# Odblokowanie Viala: przytrzymaj oba skrajne klawisze lewego kciuka (GUI i SYM).
+[host]
+vial_enabled = true
+unlock_keys = [[3, 3], [3, 5]]
+
+[storage]
+# Kasuje parowania i zmiany z Viala przy KAŻDYM starcie. Włącz, wgraj, uruchom raz, wyłącz, wgraj ponownie.
+# clear_storage = true
+
+[dependency]
+defmt_log = false
+
+# Deep sleep na lewej czyta akcje klawiszy (User8); domyślnie RMK nie daje tu żadnego subskrybenta.
+[event.action]
+subs = 1
+
+[rmk]
+split_peripherals_num = 1
+# Po 5 min bezczynności wolniejsze łącze między połówkami (oszczędza baterię).
+split_central_sleep_timeout_seconds = 300
+
+[ble]
+enabled = true
+
+[split]
+connection = "ble"
+
+[split.central]
+rows = 4
+cols = 6
+row_offset = 0
+col_offset = 0
+battery_adc_pin = "vddh"
+battery_user_description = "Left"
+
+[split.central.matrix]
+row_pins = ["P0_22", "P0_24", "P1_00", "P0_11"]
+col_pins = ["P0_31", "P0_29", "P0_02", "P1_15", "P1_13", "P1_11"]
+# Esc przytrzymany przy starcie = bootloader
+bootmagic = [0, 0]
+
+# P0.13 steruje szyną VCC z LED-ami i OLED-em. Po lewej włącza ją kod OLED-a (src/oled/) tylko na
+# 4 s świecenia ekranu (zmierzone: ok. 2,2 mA z włączoną szyną, 0,01-0,1 mA z wyłączoną).
+# LED-y nie są obsługiwane: linia danych trzymana nisko, żeby zasilone nie łapały zakłóceń.
+[[split.central.output]]
+pin = "P0_06"
+initial_state_active = false
+
+[[split.peripheral]]
+rows = 4
+cols = 6
+row_offset = 0
+col_offset = 6
+battery_adc_pin = "vddh"
+battery_user_description = "Right"
+
+# Kolumny w odwrotnej kolejności niż po lewej
+[split.peripheral.matrix]
+row_pins = ["P0_22", "P0_24", "P1_00", "P0_11"]
+col_pins = ["P1_11", "P1_13", "P1_15", "P0_02", "P0_29", "P0_31"]
+# Klawisz ' (prawy górny róg) przytrzymany przy starcie = bootloader; pozycja lokalna połówki
+bootmagic = [0, 5]
+
+# Po prawej OLED i LED-y nie są obsługiwane, więc szyna VCC zostaje odcięta.
+[[split.peripheral.output]]
+pin = "P0_13"
+initial_state_active = false

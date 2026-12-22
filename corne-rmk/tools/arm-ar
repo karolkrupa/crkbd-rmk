@@ -1,0 +1,10 @@
+#!/bin/sh
+# Archiwizator dla p256-cortex-m4-sys: systemowe `ar` z macOS nie indeksuje obiektów ELF.
+if command -v arm-none-eabi-ar >/dev/null 2>&1; then
+    exec arm-none-eabi-ar "$@"
+fi
+for ar in "$(rustc --print sysroot)"/lib/rustlib/*/bin/llvm-ar; do
+    [ -x "$ar" ] && exec "$ar" "$@"
+done
+echo "arm-ar: brak llvm-ar, uruchom: rustup component add llvm-tools" >&2
+exit 1

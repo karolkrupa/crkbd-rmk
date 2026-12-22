@@ -1,0 +1,15 @@
+[target.'cfg(all(target_arch = "arm", target_os = "none"))']
+runner = "probe-rs run --chip nRF52840_xxAA"
+linker = "flip-link"
+
+[build]
+target = "thumbv7em-none-eabihf"
+
+[env]
+# Logi defmt wyłączone (mniejszy firmware). Do debugowania przez sondę: "info" tutaj
+# oraz `defmt_log = true` w keyboard.toml.
+DEFMT_LOG = "off"
+KEYBOARD_TOML_PATH =  { value = "keyboard.toml", relative = true }
+# Kompilator C dla kryptografii BLE (p256-cortex-m4): arm-none-eabi-gcc, a gdy go nie ma, clang.
+CC_thumbv7em_none_eabihf = { value = "tools/arm-cc", relative = true }
+AR_thumbv7em_none_eabihf = { value = "tools/arm-ar", relative = true }

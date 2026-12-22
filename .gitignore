@@ -1,0 +1,19 @@
+# Rust
+target/
+
+# Firmware (buduje `cargo make uf2`; gotowe pliki publikuj w GitHub Releases)
+*.uf2
+*.hex
+*.bin
+*.elf
+
+# macOS i edytory
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Lokalne ustawienia i sekrety
+.env
+.env.*
+.claude/settings.local.json

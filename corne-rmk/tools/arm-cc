@@ -1,0 +1,8 @@
+#!/bin/sh
+# Kompilator C dla p256-cortex-m4-sys (jedyny kod w C w tym projekcie).
+# Clang z macOS umie kompilować dla ARM, ale nie ma nagłówków libc; potrzebny jest tylko
+# string.h, więc dostarcza go tools/include.
+if command -v arm-none-eabi-gcc >/dev/null 2>&1; then
+    exec arm-none-eabi-gcc "$@"
+fi
+exec clang -isystem "$(dirname "$0")/include" "$@"
