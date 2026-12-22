@@ -6,8 +6,8 @@
 | prawa | `corne-rmk-peripheral.uf2` | łączy się tylko z lewą |
 
 - `keyboard.toml`: piny, warstwy, tap-hold, combo, bateria
-- `vial.json`: układ dla Viala (działa tylko po USB, lewa połówka; odblokowanie: GUI + SYM na lewym kciuku)
-- `vendor/`: RMK 0.9.0 z dwiema łatkami, zob. `vendor/README.md`
+- `vial.json`: układ dla Viala (po USB i Bluetooth, lewa połówka; odblokowanie: GUI + SYM na lewym kciuku)
+- `vendor/`: RMK 0.9.0 z jedną łatką, zob. `vendor/README.md`
 - `tools/`: kompilacja kodu C clangiem, gdy nie ma `arm-none-eabi-gcc`
 
 Budowanie: `cargo make uf2`. Wejście do bootloadera: dwa razy reset albo przytrzymany skrajny

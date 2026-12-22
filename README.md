@@ -1,7 +1,7 @@
 # crkbd-rmk
 
 Firmware [RMK](https://github.com/rmk-rs/rmk) dla klawiatury Corne v3 (crkbd, 6 kolumn) na
-nice!nano v2 (nRF52840): split po BLE, Vial po USB, status na lewym OLED-zie i deep sleep.
+nice!nano v2 (nRF52840): split po BLE, Vial po USB i BLE, status na lewym OLED-zie i deep sleep.
 
 Kod i pełny opis (układ plików, sleep, ograniczenia): [`corne-rmk/`](corne-rmk/README.md).
 

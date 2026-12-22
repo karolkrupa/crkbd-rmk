@@ -8,7 +8,7 @@ edition = "2021"
 license = "MIT OR Apache-2.0"
 
 [dependencies]
-# RMK 0.9.0 z crates.io z dwiema lokalnymi łatkami, zob. vendor/README.md.
+# RMK 0.9.0 z crates.io z jedną lokalną łatką, zob. vendor/README.md.
 # Domyślne features bez `watchdog`, tak jak w repo referencyjnym.
 rmk = { path = "vendor/rmk", default-features = false, features = [
     "defmt",

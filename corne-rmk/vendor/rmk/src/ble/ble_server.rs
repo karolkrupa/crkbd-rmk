@@ -30,7 +30,8 @@ pub(crate) struct Server {
     #[cfg(feature = "split")]
     pub(crate) peripheral_battery_services: PeripheralBatteryServices,
     pub(crate) hid_service: HidService,
-    // LOCAL PATCH: `vial_service` is not registered, see vendor/README.md.
+    #[cfg(feature = "vial")]
+    pub(crate) vial_service: VialGattService,
     #[cfg(feature = "rynk")]
     pub(crate) rynk_service: RynkGattService,
     #[cfg(feature = "rynk")]
@@ -95,7 +96,6 @@ pub(crate) struct RynkHidService {
 /// forwards `output_data` writes into [`crate::channel::VIAL_BLE_RX_CHANNEL`] for
 /// [`crate::ble::host::HostGattHandler::run`] to drain.
 #[cfg(feature = "vial")]
-#[allow(dead_code)]
 #[gatt_service(uuid = service::HUMAN_INTERFACE_DEVICE)]
 pub(crate) struct VialGattService {
     #[characteristic(uuid = "2a4a", read, value = [0x01, 0x01, 0x00, 0x03])]
